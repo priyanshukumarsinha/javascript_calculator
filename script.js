@@ -51,6 +51,7 @@ function fun(buttonValue){
     }
     else if(buttonValue === '√'){
         screen.innerHTML = Math.sqrt(screen.innerHTML).toFixed(10)
+        previousOperator = "√"
     }
     else if(buttonValue === 'π'){
         screen.innerHTML = (Math.PI).toFixed(10)
@@ -65,7 +66,8 @@ function fun(buttonValue){
         screen.innerHTML = screen.innerHTML / 100
     }
     else if(buttonValue === 'tan'){
-        if (parseInt(screen.innerHTML) < 90){
+        // tan has no value at 90, 270 and so on
+        if ((screen.innerHTML - 90) % 180 !== 0){
             screen.innerHTML = (Math.tan((Math.PI/180) * screen.innerHTML)).toFixed(4)
         }
         else {
@@ -81,10 +83,12 @@ function fun(buttonValue){
     }
     else if(buttonValue === '^'){
         screen.innerHTML += '**'
+        previousOperator = "";
     }
     else if(Number.isInteger(parseInt(buttonValue)) && (previousOperator === '=' || previousOperator === '√') ){
         clearScreen();
         screen.innerHTML += buttonValue;
+        previousOperator = "";
 
     }
     else{
